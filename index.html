@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid C.F. - Trang Fanpage Chính Thức</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 Thiết Lập CSS Cơ Bản */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f4f8; /* Nền xám xanh nhẹ */
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* 👑 Màu Sắc và Tone Real Madrid */
+        :root {
+            --madrid-white: #ffffff;
+            --madrid-blue: #004990; /* Xanh Navy/Hoàng Gia Chính */
+            --madrid-gold: #ffc425; /* Vàng Kim Phụ */
+            --madrid-accent: #e5e5e5; /* Màu phụ cho nền box */
+        }
+
+        /* 🖼️ Header & Logo */
+        .header {
+            background-color: var(--madrid-blue);
+            color: var(--madrid-white);
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            margin-right: 20px;
+            border-radius: 50%;
+            border: 3px solid var(--madrid-gold);
+            object-fit: cover;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        /* 🧭 Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: var(--madrid-white);
+            border-bottom: 5px solid var(--madrid-gold);
+            padding: 10px 0;
+        }
+
+        .navbar a {
+            color: var(--madrid-blue);
+            text-decoration: none;
+            padding: 10px 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+            border-radius: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: var(--madrid-blue);
+            color: var(--madrid-gold);
+            transform: scale(1.05);
+        }
+
+        /* 🧱 Main Content Layout */
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        /* 📦 Box Style */
+        .content-box {
+            background-color: var(--madrid-white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .content-box h2 {
+            color: var(--madrid-blue);
+            border-left: 6px solid var(--madrid-gold);
+            padding-left: 15px;
+            padding-bottom: 5px;
+            margin-top: 0;
+            font-size: 2em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        
+        /* --- Ngôi Đền Huyền Thoại --- */
+        .legends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .legend-card {
+            background-color: var(--madrid-accent);
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #ddd;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 73, 144, 0.5);
+        }
+
+        .legend-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--madrid-gold);
+        }
+
+        /* --- Sơ Đồ Đội Hình (Pitch) --- */
+        .pitch-container {
+            background: linear-gradient(to top, #388E3C, #66BB6A); /* Sân cỏ đẹp */
+            border: 10px solid var(--madrid-white);
+            border-radius: 15px;
+            position: relative;
+            height: 600px;
+            margin-top: 25px;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+        }
+        
+        .pitch-line, .center-circle {
+            border: 2px solid var(--madrid-white);
+            position: absolute;
+            opacity: 0.9;
+        }
+
+        .mid-line {
+            left: 5%; right: 5%; top: 50%; transform: translateY(-50%);
+        }
+        
+        /* Player Styling - Căn đều và cân đối */
+        .player-position {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .player-position:hover .player-circle {
+            box-shadow: 0 0 20px var(--madrid-gold);
+            transform: scale(1.1);
+        }
+
+        .player-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background-color: var(--madrid-white);
+            border: 4px solid var(--madrid-blue);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .player-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-info {
+            background-color: var(--madrid-blue);
+            color: var(--madrid-gold);
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin-top: 5px;
+            font-size: 0.8em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Tooltip cho Thông tin cá nhân */
+        .player-position .tooltip {
+            visibility: hidden;
+            background-color: rgba(0, 73, 144, 0.95); /* Xanh Navy trong suốt */
+            color: var(--madrid-white);
+            text-align: left;
+            padding: 15px;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 100;
+            bottom: 110%; /* Hiển thị phía trên cầu thủ */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 2px solid var(--madrid-gold);
+        }
+
+        .player-position:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .tooltip strong {
+            color: var(--madrid-gold);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        /* --- Mục Bán Hàng (Shop) --- */
+        .shop-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .shop-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            background-color: var(--madrid-white);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .shop-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .shop-buy-btn {
+            background: linear-gradient(to right, var(--madrid-gold), #e0ac15);
+            color: var(--madrid-blue);
+            border: none;
+            padding: 12px 25px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 30px; /* Nút tròn, đẹp mắt */
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            width: 90%;
+        }
+
+        .shop-buy-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- Lượng Fan --- */
+        .fan-stats {
+            text-align: center;
+            padding: 30px;
+            border: 3px double var(--madrid-blue);
+            border-radius: 15px;
+            background-color: #e6f0ff;
+        }
+
+        .fan-stats .number {
+            font-size: 3.5em;
+            color: var(--madrid-blue);
+            font-weight: 900;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <img src="https://loadbalancer.dktvnblog.com/blog/wp-content/uploads/2025/08/unnamed-file-871.png" alt="Logo Real Madrid">
+        </div>
+        <div>
+            <h1>REAL MADRID C.F.</h1>
+            <p style="font-size: 1.1em; color: var(--madrid-gold);">¡Hala Madrid! Y Nada Más</p>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="#history">Lịch Sử & Danh Hiệu 🏆</a>
+        <a href="#legends">Huyền Thoại 🌟</a>
+        <a href="#squads">Sơ Đồ Đội Hình ⚽</a>
+        <a href="#shop">Shop & Fan 🛒</a>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+
+            <div id="history" class="content-box history">
+                <h2>📜 Lịch Sử Hình Thành & Danh Hiệu</h2>
+                <img style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;" src="https://photo.znews.vn/w1250/Uploaded/dqmblcvo/2022_07_04/real_madrid_5.jpg" alt="Lịch sử Real Madrid">
+                <p style="text-align: justify;">
+                    Real Madrid Club de Fútbol được thành lập vào ngày **6 tháng 3 năm 1902**. Tên gọi "Real" (Hoàng Gia) được ban tặng năm 1920. CLB được FIFA công nhận là **CLB Vĩ Đại Nhất Thế Kỷ XX**. Với tinh thần chiến đấu không ngừng nghỉ, Real Madrid đã trở thành biểu tượng của sự thống trị trong lịch sử bóng đá.
+                </p>
+                <h3 style="color: var(--madrid-blue); margin-top: 20px;">🏆 Các Danh Hiệu Nổi Bật</h3>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="font-weight: bold;">👑 UEFA Champions League: 15 lần (Kỷ lục)</li>
+                    <li>🥇 Vô địch Quốc gia Tây Ban Nha (La Liga): 36 lần (Kỷ lục)</li>
+                    <li>🌍 FIFA Club World Cup: 8 lần (Kỷ lục)</li>
+                    <li>🇪🇸 Copa del Rey: 20 lần</li>
+                </ul>
+            </div>
+
+            <div id="legends" class="content-box">
+                <h2>🌟 Ngôi Đền Huyền Thoại</h2>
+                <div class="legends-grid">
+                    <div class="legend-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Alfredo_Di_Stéfano_1962.jpg/250px-Alfredo_Di_Stéfano_1962.jpg" alt="Di Stéfano">
+                        <p><strong>Di Stéfano</strong></p>
+                        <small>Kiến tạo kỷ nguyên C1</small>
+                    </div>
+                    <div class="legend-card">
+                        <img src="https://cafefcdn.com/zoom/700_438/2018/5/31/photo1527753301453-15277533014531386731021.jpg" alt="Zinedine Zidane">
+                        <p><strong>Zinedine Zidane</strong></p>
+                        <small>Thiên tài cầu thủ & HLV</small>
+                    </div>
+                    <div class="legend-card">
+                        <img src="https://pbs.twimg.com/media/FBlLCYXXsAQgbm1.jpg" alt="Puskás">
+                        <p><strong>Ferenc Puskás</strong></p>
+                        <small>Tiền đạo huyền thoại</small>
+                    </div>
+                    <div class="legend-card">
+                        <img src="https://media.bongda.com.vn/files/news/2016/09/10/raul-gonzalez--chua-nhan-lung-danh-141940.jpg" alt="Raúl">
+                        <p><strong>Raúl González</strong></p>
+                        <small>Chúa nhẫn Madrid</small>
+                    </div>
+                    <div class="legend-card">
+                        <img src="https://www.elleman.vn/wp-content/uploads/2019/05/20/iker-casillas-ELLE-Man-1-475x356.jpg" alt="Casillas">
+                        <p><strong>Iker Casillas</strong></p>
+                        <small>Thủ lĩnh "Thánh Iker"</small>
+                    </div>
+                    <div class="legend-card">
+                        <img src="https://media.vov.vn/sites/default/files/styles/large/public/2024-08/ro.jpg" alt="Cristiano Ronaldo">
+                        <p><strong>C. Ronaldo</strong></p>
+                        <small>Kỷ lục gia ghi bàn CLB</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="squads" class="content-box">
+                <h2>⚽ Sơ Đồ Đội Hình Cân Đối & Chi Tiết</h2>
+                
+                <div id="coach" style="margin-bottom: 25px;">
+                    <h3 style="color: #c00000; border-bottom: 2px dashed #ccc; padding-bottom: 10px;">Huấn Luyện Viên Vĩ Đại Nhất</h3>
+                    <div style="display: flex; align-items: center; gap: 20px; background-color: var(--madrid-accent); padding: 15px; border-radius: 10px;">
+                        <img src="https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2015/04/ancelotti.jpg?fit=3504%2C2336&ssl=1" alt="Carlo Ancelotti" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--madrid-gold); object-fit: cover;">
+                        <div>
+                            <strong style="font-size: 1.3em; color: var(--madrid-blue);">Carlo Ancelotti</strong>
+                            <p style="margin: 5px 0 0;">Người duy nhất vô địch Champions League 5 lần. Khả năng quản lý siêu sao và chiến thuật ổn định.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #666; border-bottom: 2px solid var(--madrid-blue); padding-bottom: 10px;">Hoàng Kim: Kỷ Nguyên 3 C1 Liên Tiếp (4-3-3)</h3>
+                <div class="pitch-container">
+                    <div class="pitch-line mid-line"></div>
+                    <div class="center-circle"></div>
+
+                    <div class="player-position" style="top: 15%; left: 20%;">
+                        <div class="player-circle"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ronaldo_in_2018.jpg/250px-Ronaldo_in_2018.jpg" alt="Ronaldo"></div>
+                        <div class="player-info">CR7 (7)</div>
+                        <div class="tooltip">
+                            <strong>Cristiano Ronaldo</strong>
+                            <p>Vị trí: Cánh Trái | QT: Bồ Đào Nha</p>
+                            <p>Đặc điểm: Ghi bàn siêu hạng, tốc độ, sức mạnh.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 10%; left: 50%;">
+                        <div class="player-circle"><img src="https://imgresizer.tntsports.io/unsafe/1200x0/filters:format(jpeg)/origin-imgresizer.tntsports.io/2017/09/20/2170922-45375850-2560-1440.jpg" alt="Benzema"></div>
+                        <div class="player-info">K. Benzema (9)</div>
+                        <div class="tooltip">
+                            <strong>Karim Benzema</strong>
+                            <p>Vị trí: Tiền đạo Cắm | QT: Pháp</p>
+                            <p>Đặc điểm: Số 9 toàn diện, kết nối lối chơi.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 15%; left: 80%;">
+                        <div class="player-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlGnPcvJ3XVnX0QlEZMei2lJmlbdiuL10z3Q&s" alt="Bale"></div>
+                        <div class="player-info">Gareth Bale (11)</div>
+                        <div class="tooltip">
+                            <strong>Gareth Bale</strong>
+                            <p>Vị trí: Cánh Phải | QT: Wales</p>
+                            <p>Đặc điểm: Tốc độ, sút xa, bàn thắng quyết định.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 45%; left: 25%;">
+                        <div class="player-circle"><img src="https://danviet.ex-cdn.com/files/f1/upload/2-2018/images/2018-05-28/doi-hinh-tieu-bieu-Champions-League-2017-2018-Barca-Bayern-Juve-vang-bong-7-1527507943-width500height339.jpg" alt="Kroos"></div>
+                        <div class="player-info">Toni Kroos (8)</div>
+                        <div class="tooltip">
+                            <strong>Toni Kroos</strong>
+                            <p>Vị trí: Tiền vệ Trung tâm | QT: Đức</p>
+                            <p>Đặc điểm: Chuyền bóng chính xác tuyệt đối, tầm nhìn.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 50%; left: 50%;">
+                        <div class="player-circle"><img src="https://e00-marca.uecdn.es/assets/multimedia/imagenes/2017/05/01/14936349015603.jpg" alt="Casemiro"></div>
+                        <div class="player-info">Casemiro (14)</div>
+                        <div class="tooltip">
+                            <strong>Casemiro</strong>
+                            <p>Vị trí: Tiền vệ Phòng ngự | QT: Brazil</p>
+                            <p>Đặc điểm: Máy quét tuyến giữa, mạnh mẽ.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 45%; left: 75%;">
+                        <div class="player-circle"><img src="https://assets.goal.com/images/v3/blt43200832a346c721/a77207b7880d1f941b9ad149466a3fb911d022a0.jpg?auto=webp&format=pjpg&width=3840&quality=60" alt="Modric"></div>
+                        <div class="player-info">Luka Modrić (10)</div>
+                        <div class="tooltip">
+                            <strong>Luka Modrić</strong>
+                            <p>Vị trí: Tiền vệ Tấn công | QT: Croatia</p>
+                            <p>Đặc điểm: Nhạc trưởng, kỹ thuật cá nhân đỉnh cao.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 75%; left: 20%;">
+                        <div class="player-circle"><img src="https://cdn.vox-cdn.com/thumbor/z-xGtWdupcIqaUSXMTtMwi7pbyI=/0x0:3741x2494/1200x800/filters:focal(1126x361:1724x959)/cdn.vox-cdn.com/uploads/chorus_image/image/58754679/918316206.jpg.0.jpg" alt="Marcelo"></div>
+                        <div class="player-info">Marcelo (12)</div>
+                        <div class="tooltip">
+                            <strong>Marcelo</strong>
+                            <p>Vị trí: Hậu vệ Cánh Trái | QT: Brazil</p>
+                            <p>Đặc điểm: Tấn công xuất sắc, kỹ thuật cao.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 80%; left: 40%;">
+                        <div class="player-circle"><img src="https://icccftu.vn/wp-content/uploads/2025/10/tieu-su-cau-thu-sergio-ramos-bieu-tuong-bat-tu-cua-hang-thu-tay-ban-nha-3065.jpg" alt="Ramos"></div>
+                        <div class="player-info">S. Ramos (4)</div>
+                        <div class="tooltip">
+                            <strong>Sergio Ramos</strong>
+                            <p>Vị trí: Trung vệ | QT: TBN</p>
+                            <p>Đặc điểm: Thủ lĩnh, quyết đoán, ghi bàn phút cuối.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 80%; left: 60%;">
+                        <div class="player-circle"><img src="https://media.bongda.com.vn/files/hai.phan/2017/09/28/er6-2018.jpg" alt="Varane"></div>
+                        <div class="player-info">R. Varane (5)</div>
+                        <div class="tooltip">
+                            <strong>Raphaël Varane</strong>
+                            <p>Vị trí: Trung vệ | QT: Pháp</p>
+                            <p>Đặc điểm: Nhanh nhẹn, phán đoán, đối tác hoàn hảo.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 75%; left: 80%;">
+                        <div class="player-circle"><img src="https://static.bongda24h.vn/medias/standard/2017/6/3/dani-carvajal1.jpg" alt="Carvajal"></div>
+                        <div class="player-info">D. Carvajal (2)</div>
+                        <div class="tooltip">
+                            <strong>Dani Carvajal</strong>
+                            <p>Vị trí: Hậu vệ Cánh Phải | QT: TBN</p>
+                            <p>Đặc điểm: Ổn định, chiến đấu.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 90%; left: 50%;">
+                        <div class="player-circle"><img src="https://pbs.twimg.com/media/Dl3GWxtXcAEzX3L.jpg" alt="Navas"></div>
+                        <div class="player-info">K. Navas (1)</div>
+                        <div class="tooltip">
+                            <strong>Keylor Navas</strong>
+                            <p>Vị trí: Thủ Môn | QT: Costa Rica</p>
+                            <p>Đặc điểm: Phản xạ nhanh, tâm lý vững vàng.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <br>
+                
+                <h3 style="color: #666; border-bottom: 2px solid var(--madrid-blue); padding-bottom: 10px;">Đội Hình Hiện Tại: Kỷ Nguyên Siêu Tiền Vệ (4-3-1-2)</h3>
+                 <div class="pitch-container">
+                    <div class="pitch-line mid-line"></div>
+                    <div class="center-circle"></div>
+
+                    <div class="player-position" style="top: 15%; left: 40%;">
+                        <div class="player-circle"><img src="https://images2.minutemediacdn.com/image/upload/c_crop,w_4000,h_2250,x_0,y_80/c_fill,w_720,ar_16:9,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/si/01jvwqfvanhwh9bwwxvc.jpg" alt="Rodrygo"></div>
+                        <div class="player-info">Rodrygo (11)</div>
+                        <div class="tooltip">
+                            <strong>Rodrygo Goes</strong>
+                            <p>Vị trí: Tiền đạo | QT: Brazil</p>
+                            <p>Đặc điểm: Kỹ thuật, đa năng, dứt điểm tốt.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 15%; left: 60%;">
+                        <div class="player-circle"><img src="https://assets.goal.com/images/v3/blt19d2d7b58a031f32/Vinicius%20Real%20Madrid%202025%20(2).jpg?auto=webp&format=pjpg&width=3840&quality=60" alt="Vinícius Jr."></div>
+                        <div class="player-info">Vinícius Jr. (7)</div>
+                        <div class="tooltip">
+                            <strong>Vinícius Júnior</strong>
+                            <p>Vị trí: Tiền đạo | QT: Brazil</p>
+                            <p>Đặc điểm: Tốc độ, rê bóng, ngôi sao hàng đầu.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="player-position" style="top: 35%; left: 50%;">
+                        <div class="player-circle"><img src="https://static.srpcdigital.com/styles/1037xauto/public/2025-01/915524_0.jpeg.webp" alt="Bellingham"></div>
+                        <div class="player-info">Bellingham (5)</div>
+                        <div class="tooltip">
+                            <strong>Jude Bellingham</strong>
+                            <p>Vị trí: Tiền vệ Tấn công | QT: Anh</p>
+                            <p>Đặc điểm: Ghi bàn tốt, khả năng xâm nhập vòng cấm.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 55%; left: 25%;">
+                        <div class="player-circle"><img src="https://assets.realmadrid.com/is/image/realmadrid/LIGA-GETAFE-RM-CAMAVINGA-PARTE-MEDICO_1VC7360?$Mobile$&fit=wrap" alt="Camavinga"></div>
+                        <div class="player-info">Camavinga (12)</div>
+                        <div class="tooltip">
+                            <strong>Eduardo Camavinga</strong>
+                            <p>Vị trí: Tiền vệ Trung tâm | QT: Pháp</p>
+                            <p>Đặc điểm: Thể lực, đa năng, thu hồi bóng.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 60%; left: 50%;">
+                        <div class="player-circle"><img src="https://www.football-espana.net/wp-content/uploads/2024/09/Tchouameni.jpg" alt="Tchouaméni"></div>
+                        <div class="player-info">Tchouaméni (18)</div>
+                        <div class="tooltip">
+                            <strong>Aurélien Tchouaméni</strong>
+                            <p>Vị trí: Tiền vệ Phòng ngự | QT: Pháp</p>
+                            <p>Đặc điểm: Kiểm soát khu vực, đánh chặn tốt.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 55%; left: 75%;">
+                        <div class="player-circle"><img src="https://photo.znews.vn/w660/Uploaded/bpivpawv/2025_02_15/2025_01_16T230326Z_287467947_UP1EL1G1S1PR0_RTRMADP_3_SOCCER_SPAIN_RMA_CEL_REPORT_1_.JPG" alt="Valverde"></div>
+                        <div class="player-info">Valverde (15)</div>
+                        <div class="tooltip">
+                            <strong>Federico Valverde</strong>
+                            <p>Vị trí: Tiền vệ Box-to-box | QT: Uruguay</p>
+                            <p>Đặc điểm: Thể lực vô tận, sút xa mạnh.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 80%; left: 20%;">
+                        <div class="player-circle"><img src="https://static01.nyt.com/athletic/uploads/wp/2025/04/29124552/ferland-mendy-scaled-e1745945331161.jpg?width=1200&height=630&fit=cover" alt="Mendy"></div>
+                        <div class="player-info">F. Mendy (23)</div>
+                        <div class="tooltip">
+                            <strong>Ferland Mendy</strong>
+                            <p>Vị trí: Hậu vệ Cánh Trái | QT: Pháp</p>
+                            <p>Đặc điểm: Phòng ngự chắc chắn.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 85%; left: 40%;">
+                        <div class="player-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShQX_CpnT-kfUOkyAN5p5AiKczLJw37abouA&s" alt="Rüdiger"></div>
+                        <div class="player-info">A. Rüdiger (22)</div>
+                        <div class="tooltip">
+                            <strong>Antonio Rüdiger</strong>
+                            <p>Vị trí: Trung vệ | QT: Đức</p>
+                            <p>Đặc điểm: Thể hình, tốc độ, quyết liệt.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 85%; left: 60%;">
+                        <div class="player-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ7e3wXTYLPOEYmhPN43vhW0lILiyocqF4Sg&s" alt="Militao"></div>
+                        <div class="player-info">É. Militão (3)</div>
+                        <div class="tooltip">
+                            <strong>Éder Militão</strong>
+                            <p>Vị trí: Trung vệ | QT: Brazil</p>
+                            <p>Đặc điểm: Nhanh, can thiệp tốt.</p>
+                        </div>
+                    </div>
+                    <div class="player-position" style="top: 80%; left: 80%;">
+                        <div class="player-circle"><img src="https://daknong.1cdn.vn/2025/10/28/img_161aec85.jpg" alt="Carvajal"></div>
+                        <div class="player-info">D. Carvajal (2)</div>
+                        <div class="tooltip">
+                            <strong>Dani Carvajal</strong>
+                            <p>Vị trí: Hậu vệ Cánh Phải | QT: TBN</p>
+                            <p>Đặc điểm: Kinh nghiệm, ổn định.</p>
+                        </div>
+                    </div>
+
+                    <div class="player-position" style="top: 95%; left: 50%;">
+                        <div class="player-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwmVHQHLuAGJW2tnEXFJEYDsQPGmy5ty5r8w&s" alt="Courtois"></div>
+                        <div class="player-info">T. Courtois (1)</div>
+                        <div class="tooltip">
+                            <strong>Thibaut Courtois</strong>
+                            <p>Vị trí: Thủ Môn | QT: Bỉ</p>
+                            <p>Đặc điểm: Chiều cao vượt trội, phản xạ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+
+            <div id="shop" class="content-box">
+                <h2>🛍️ Shop Real Madrid</h2>
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <img src="https://supersports.com.vn/cdn/shop/files/JJ1931-1_1200x1200.jpg?v=1750332283" alt="Áo Đấu Sân Nhà">
+                        <h4>Áo Đấu Sân Nhà Mùa Giải Mới</h4>
+                        <p style="font-weight: 700; color: var(--madrid-blue);">3.200.000 VNĐ</p>
+                        <button class="shop-buy-btn">Thêm Vào Giỏ Hàng</button>
+                    </div>
+                    <div class="shop-item">
+                        <img src="https://luuniembongda.com/wp-content/uploads/2020/04/20190601_120056571_iOS.jpg" alt="Khăn Choàng Cổ">
+                        <h4>Khăn Choàng Cổ CLB (Official)</h4>
+                        <p style="font-weight: 700; color: var(--madrid-blue);">450.000 VNĐ</p>
+                        <button class="shop-buy-btn">Thêm Vào Giỏ Hàng</button>
+                    </div>
+                    <div class="shop-item">
+                        <img src="https://cdn.vuahanghieu.com/unsafe/0x0/left/top/smart/filters:quality(90)/https://admin.vuahanghieu.com/upload/news/content/2021/11/real_madrid_baseball_cap_white_fr9753_01_standard-jpg-1637133479-17112021141759.jpg" alt="Mũ CLB Trắng">
+                        <h4>Mũ Lưỡi Trai Logo CLB</h4>
+                        <p style="font-weight: 700; color: var(--madrid-blue);">600.000 VNĐ</p>
+                        <button class="shop-buy-btn">Thêm Vào Giỏ Hàng</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>📈 Lượng Fan Toàn Cầu</h2>
+                <div class="fan-stats">
+                    <p>Tổng Lượng Người Hâm Mộ Ước Tính</p>
+                    <span class="number">~600M</span>
+                    <p style="font-size: 1em; color: var(--madrid-grey); margin-top: 15px;">Người Theo Dõi Mạng Xã Hội</p>
+                    <span class="number" style="font-size: 2.5em;">490M+</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
